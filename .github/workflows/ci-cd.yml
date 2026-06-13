@@ -41,8 +41,8 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/SEN482-7298:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/SEN482-7298:${{ github.sha }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/${{ toLower(github.event.repository.name) }}:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/${{ toLower(github.event.repository.name) }}:${{ github.sha }}
 
   deploy:
     name: Deploy via FTP
