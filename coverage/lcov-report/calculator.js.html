@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">60.86% </span>
+                <span class="strong">60.71% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>70/115</span>
+                <span class='fraction'>68/112</span>
             </div>
         
             
@@ -37,16 +37,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">36% </span>
+                <span class="strong">37.5% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>9/25</span>
+                <span class='fraction'>9/24</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">66.01% </span>
+                <span class="strong">66% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>68/103</span>
+                <span class='fraction'>66/100</span>
             </div>
         
             
@@ -222,27 +222,9 @@
 <a name='L157'></a><a href='#L157'>157</a>
 <a name='L158'></a><a href='#L158'>158</a>
 <a name='L159'></a><a href='#L159'>159</a>
-<a name='L160'></a><a href='#L160'>160</a>
-<a name='L161'></a><a href='#L161'>161</a>
-<a name='L162'></a><a href='#L162'>162</a>
-<a name='L163'></a><a href='#L163'>163</a>
-<a name='L164'></a><a href='#L164'>164</a>
-<a name='L165'></a><a href='#L165'>165</a>
-<a name='L166'></a><a href='#L166'>166</a>
-<a name='L167'></a><a href='#L167'>167</a>
-<a name='L168'></a><a href='#L168'>168</a>
-<a name='L169'></a><a href='#L169'>169</a>
-<a name='L170'></a><a href='#L170'>170</a>
-<a name='L171'></a><a href='#L171'>171</a>
-<a name='L172'></a><a href='#L172'>172</a>
-<a name='L173'></a><a href='#L173'>173</a>
-<a name='L174'></a><a href='#L174'>174</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L160'></a><a href='#L160'>160</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -377,23 +359,13 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -414,13 +386,9 @@
 // Simple expression evaluator using shunting-yard + RPN evaluation.
 // Supports numbers, + - * / ^, parentheses and functions (deg-based trig and cbrt).
 &nbsp;
-function <span class="fstat-no" title="function not covered" >isNumber(</span>token) {
-<span class="cstat-no" title="statement not covered" >  return /^\d+(?:\.\d+)?$/.test(token);</span>
-}
-&nbsp;
 function tokenize(expr) {
   const tokens = [];
-  const re = /\s*([0-9]+\.?[0-9]*|\.|[A-Za-z_][A-Za-z0-9_]*|\^|\+|\-|\*|\/|\(|\)|,)/g;
+  const re = /\s*([0-9]+\.?[0-9]*|\.|[A-Za-z_][A-Za-z0-9_]*|\^|\+|-|\*|\/|\(|\)|,)/g;
   let m;
   while ((m = re.exec(expr)) !== null) {
     tokens.push(m[1]);
@@ -549,24 +517,14 @@ function preprocess(expr) {
 }
 &nbsp;
 function evaluateExpression(expression) {
-  try {
-    const expr = preprocess(String(expression));
-    // Insert explicit unary handling: convert leading -number or ( - to (0 - ...)
-    let normalized = expr.replace(/(^|\()\s*-\s*(?=\d|\()/g, '$1(0-');
-    // close added parentheses later
-    // Tokenize
-    const tokens = tokenize(normalized);
-    // Fix earlier unary inserts: add closing ) where we added (0-
-    // This is a simple heuristic: when we inserted (0- we need to close ) at end of next number or )
-    // For simplicity, let the parser handle standard unary minus as binary with 0 prefixed.
-&nbsp;
-    const rpn = shuntingYard(tokens);
-    const result = evaluateRPN(rpn);
-    <span class="missing-if-branch" title="if path not taken" >I</span>if (!isFinite(result) || isNaN(result)) <span class="cstat-no" title="statement not covered" >throw new Error('Bad result');</span>
-    return result;
-  } catch (e) {
-    throw e;
-  }
+  const expr = preprocess(String(expression));
+  // Insert explicit unary handling: convert leading -number or ( - to (0 - ...)
+  const normalized = expr.replace(/(^|\()\s*-\s*(?=\d|\()/g, '$1(0-');
+  const tokens = tokenize(normalized);
+  const rpn = shuntingYard(tokens);
+  const result = evaluateRPN(rpn);
+  <span class="missing-if-branch" title="if path not taken" >I</span>if (!isFinite(result) || isNaN(result)) <span class="cstat-no" title="statement not covered" >throw new Error('Bad result');</span>
+  return result;
 }
 &nbsp;
 function myFeature_cubeRoot(x) {
@@ -589,7 +547,7 @@ if (typeof module !== 'undefined' &amp;&amp; module.exports) {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-06-13T12:27:52.613Z
+                at 2026-06-13T13:06:00.340Z
             </div>
         <script src="prettify.js"></script>
         <script>

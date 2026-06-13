@@ -3,13 +3,9 @@
 // Simple expression evaluator using shunting-yard + RPN evaluation.
 // Supports numbers, + - * / ^, parentheses and functions (deg-based trig and cbrt).
 
-function isNumber(token) {
-  return /^\d+(?:\.\d+)?$/.test(token);
-}
-
 function tokenize(expr) {
   const tokens = [];
-  const re = /\s*([0-9]+\.?[0-9]*|\.|[A-Za-z_][A-Za-z0-9_]*|\^|\+|\-|\*|\/|\(|\)|,)/g;
+  const re = /\s*([0-9]+\.?[0-9]*|\.|[A-Za-z_][A-Za-z0-9_]*|\^|\+|-|\*|\/|\(|\)|,)/g;
   let m;
   while ((m = re.exec(expr)) !== null) {
     tokens.push(m[1]);
@@ -138,24 +134,14 @@ function preprocess(expr) {
 }
 
 function evaluateExpression(expression) {
-  try {
-    const expr = preprocess(String(expression));
-    // Insert explicit unary handling: convert leading -number or ( - to (0 - ...)
-    let normalized = expr.replace(/(^|\()\s*-\s*(?=\d|\()/g, '$1(0-');
-    // close added parentheses later
-    // Tokenize
-    const tokens = tokenize(normalized);
-    // Fix earlier unary inserts: add closing ) where we added (0-
-    // This is a simple heuristic: when we inserted (0- we need to close ) at end of next number or )
-    // For simplicity, let the parser handle standard unary minus as binary with 0 prefixed.
-
-    const rpn = shuntingYard(tokens);
-    const result = evaluateRPN(rpn);
-    if (!isFinite(result) || isNaN(result)) throw new Error('Bad result');
-    return result;
-  } catch (e) {
-    throw e;
-  }
+  const expr = preprocess(String(expression));
+  // Insert explicit unary handling: convert leading -number or ( - to (0 - ...)
+  const normalized = expr.replace(/(^|\()\s*-\s*(?=\d|\()/g, '$1(0-');
+  const tokens = tokenize(normalized);
+  const rpn = shuntingYard(tokens);
+  const result = evaluateRPN(rpn);
+  if (!isFinite(result) || isNaN(result)) throw new Error('Bad result');
+  return result;
 }
 
 function myFeature_cubeRoot(x) {

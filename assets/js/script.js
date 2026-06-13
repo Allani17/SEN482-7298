@@ -1,9 +1,8 @@
 // ===============================
 // 🧠 SMART RESULT MEMORY FEATURE
 // ===============================
-
 let LAST_RESULT = 0;
-var currentExpression = "";
+let currentExpression = "";
 
 // ------------------------------
 // Theme Toggle Logic
@@ -46,11 +45,7 @@ window.addEventListener("DOMContentLoaded", function () {
 // ------------------------------
 // Calculator State
 // ------------------------------
-let left = "";
-let operator = "";
-let right = "";
-let steps = [];
-const MAX_STEPS = 6;
+// legacy/placeholder state removed to satisfy linting
 
 // ------------------------------
 // Basic Calculator Functions
@@ -131,7 +126,7 @@ function percentToResult() {
     currentExpression = percentVal.toString();
   }
 
-  // 🔥 ADD THIS LINE
+  // ensure next input multiplies the percentage result
   currentExpression += "*";
 
   updateResult();
@@ -190,3 +185,15 @@ function calculateResult() {
 function updateResult() {
   document.getElementById("result").value = currentExpression || "0";
 }
+
+// Expose functions used by inline handlers in the HTML so ESLint
+// doesn't flag them as unused and the HTML can call them.
+window.toggleTheme = toggleTheme;
+window.appendToResult = appendToResult;
+window.bracketToResult = bracketToResult;
+window.backspace = backspace;
+window.operatorToResult = operatorToResult;
+window.clearResult = clearResult;
+window.percentToResult = percentToResult;
+window.calculateResult = calculateResult;
+window.updateResult = updateResult;
