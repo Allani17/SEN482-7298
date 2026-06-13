@@ -118,7 +118,7 @@ function percentToResult() {
     let leftVal;
 
     try {
-      leftVal = eval(leftPart);
+      leftVal = typeof evaluateExpression === 'function' ? evaluateExpression(leftPart) : eval(leftPart);
     } catch (e) {
       leftVal = parseFloat(leftPart);
     }
@@ -151,9 +151,14 @@ function calculateExpression(expression) {
       LAST_RESULT,
     );
 
-    // Calculate result
-    let result = eval(normalizedExpression);
-    console.log("Calculated result for expression:", expression, "->", result);
+    // Calculate result using the engine if available
+    let result;
+    if (typeof evaluateExpression === 'function') {
+      result = evaluateExpression(normalizedExpression);
+    } else {
+      // fallback - should not be used in production
+      result = eval(normalizedExpression);
+    }
  
     if (isNaN(result) || !isFinite(result)) {
       throw new Error();

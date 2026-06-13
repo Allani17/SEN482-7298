@@ -1,0 +1,19 @@
+{
+  "name": "vuna-calc-striped",
+  "version": "1.0.0",
+  "description": "Stripped calculator for SEN 482",
+  "scripts": {
+    "test": "jest --coverage",
+    "lint": "eslint .",
+    "build": "node scripts/build.mjs"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": ["src/**/*.js"],
+    "coverageThreshold": { "global": { "branches": 50, "functions": 36, "lines": 66, "statements": 60 } }
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "jest": "^29.0.0"
+  }
+}
