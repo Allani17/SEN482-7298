@@ -1,0 +1,6 @@
+node_modules/
+dist/
+coverage/
+assets/js/bootstrap.min.js
+assets/css/bootstrap.min.css
+assets/js/*.min.js
